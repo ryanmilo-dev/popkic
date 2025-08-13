@@ -581,7 +581,7 @@
             "selected": true
           }
         ],
-        "query": "label_values(kafka_topic_partition_current_offset{instance='$instance',topic!='__consumer_offsets',topic!='--kafka'}, topic)",
+        "query": "label_values(kafka_topic_partition_current_offset{instance='kafka_exporter:9308',topic='test-topic'}, topic)",
         "refresh": 1,
         "regex": "",
         "sort": 1,
@@ -594,7 +594,7 @@
     ]
   },
   "time": {
-    "from": "now-24h",
+    "from": "now-1h",
     "to": "now"
   },
   "timepicker": {

@@ -22,6 +22,6 @@ COPY --from=builder /src/app/.next ./.next
 COPY --from=builder /src/app/node_modules ./node_modules
 COPY --from=builder /src/app/package.json ./package.json
 
-EXPOSE 3000
+EXPOSE 3002
 
 CMD ["npm", "start"]

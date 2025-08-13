@@ -2,9 +2,9 @@ const express = require('express');
 const { Kafka } = require('kafkajs');
 const http = require('http');
 const socketIo = require('socket.io');
-//const { Client: PgClient } = require('pg');
-//const mongoose = require('mongoose');
-//const Redis = require('redis');
+const { Client: PgClient } = require('pg');
+const mongoose = require('mongoose');
+const Redis = require('redis');
 
 const app = express();
 const server = http.createServer(app);
@@ -16,12 +16,12 @@ const POSTGRES_URL = process.env.POSTGRES_URL;
 const MONGO_URL = process.env.MONGO_URL;
 const REDIS_URL = process.env.REDIS_URL;
 const JWT_SECRET = process.env.JWT_SECRET;
-/*
+
 if (!POSTGRES_URL || !MONGO_URL || !REDIS_URL || !JWT_SECRET || !KAFKA_BROKER) {
   console.error('❌ One or more required environment variables are missing.');
   process.exit(1);
 }
-  */
+  
 const missingVars = [];
 
 if (!POSTGRES_URL) missingVars.push('POSTGRES_URL');
@@ -44,7 +44,7 @@ let kafkaReady = false;
 
 // --- Postgres ---
 let postgresReady = false;
-/*
+
 async function checkPostgres() {
   try {
     const client = new PgClient({ connectionString: POSTGRES_URL });
@@ -58,10 +58,10 @@ async function checkPostgres() {
     console.error('❌ Postgres not available:', err.message);
   }
 }
-*/
+
 // --- MongoDB ---
 let mongoReady = false;
-/*
+
 async function checkMongo() {
   try {
     // Avoid multiple connects in dev hot reloads
@@ -75,11 +75,11 @@ async function checkMongo() {
     console.error('❌ MongoDB not available:', err.message);
   }
 }
-*/
+
 // --- Redis ---
 let redisReady = false;
 let redisClient = null;
-/*
+
 async function checkRedis() {
   try {
     if (!redisClient) {
@@ -98,7 +98,7 @@ async function checkRedis() {
     console.error('❌ Redis not available:', err.message);
   }
 }
-*/
+
 // --- Kafka Connect and Consumer ---
 async function checkKafkaConnection() {
   try {
@@ -127,18 +127,18 @@ function runKafkaConsumer() {
 // --- Health Endpoint ---
 app.get('/health', async (req, res) => {
   // These checks are fast (just pings), but could be optimized/cached if needed
-  //await checkPostgres();
-  //await checkMongo();
-  //await checkRedis();
+  await checkPostgres();
+  await checkMongo();
+  await checkRedis();
 
   //const allOk = kafkaReady && postgresReady && mongoReady && redisReady;
   const allOk = kafkaReady; //&& postgresReady && mongoReady && redisReady;
   res.status(allOk ? 200 : 500).json({
     status: allOk ? 'ok' : 'error',
-    kafka: kafkaReady ? 'connected' : 'not connected'//,
-    //postgres: postgresReady ? 'connected' : 'not connected',
-    //mongo: mongoReady ? 'connected' : 'not connected',
-    //redis: redisReady ? 'connected' : 'not connected',
+    kafka: kafkaReady ? 'connected' : 'not connected',
+    postgres: postgresReady ? 'connected' : 'not connected',
+    mongo: mongoReady ? 'connected' : 'not connected',
+    redis: redisReady ? 'connected' : 'not connected',
   });
 });
 
@@ -164,9 +164,9 @@ app.use(express.static('build'));
 (async () => {
   try {
     await Promise.all([
-      //checkPostgres(),
-      //checkMongo(),
-      //checkRedis(),
+      checkPostgres(),
+      checkMongo(),
+      checkRedis(),
       checkKafkaConnection(),
     ]);
     runKafkaConsumer();
@@ -183,10 +183,10 @@ app.use(express.static('build'));
 process.on('SIGINT', async () => {
   // Clean shutdown
   try {
-    //if (redisClient) await redisClient.quit();
+    if (redisClient) await redisClient.quit();
     await producer.disconnect();
     await consumer.disconnect();
-    //await mongoose.disconnect();
+    await mongoose.disconnect();
     console.log('Clean shutdown.');
     process.exit(0);
   } catch (e) {

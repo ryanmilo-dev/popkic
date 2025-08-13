@@ -7,7 +7,7 @@ RUN npm install --production
 
 COPY . .
 
-EXPOSE 3001
+EXPOSE 3000
 
 RUN chmod +x wait-for.sh
 

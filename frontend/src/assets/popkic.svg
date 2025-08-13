@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc" transform="rotate(-10 0 0)">
+  <title id="title">Monochrome Tilted Wide Popcorn Bucket</title>
+  <desc id="desc">A single-color, wide popcorn bucket tilted slightly with popcorn inside.</desc>
+  <g transform="translate(35 5)">
+    <!-- POPCORN 1 -->
+    <g transform="rotate(0 0 0) translate(-65 -45) scale(0.5)" opacity="1">
+      <g transform="rotate(-10 -150 0) translate(0 110)">
+        <g fill="#fff" transform="translate(210 120) scale(0.8)" opacity="0">
+          <circle cx="86"  cy="66"  r="28"/>
+          <circle cx="114" cy="60"  r="29"/>
+          <circle cx="142" cy="78"  r="26"/>
+          <circle cx="128" cy="110" r="30"/>
+          <circle cx="92"  cy="108" r="26"/>
+          <circle cx="70"  cy="88"  r="22"/>
+        </g>
+        <g fill="#fff" transform="translate(110 60) scale(0.9)" opacity="0">
+          <circle cx="86"  cy="66"  r="28"/>
+          <circle cx="114" cy="60"  r="29"/>
+          <circle cx="142" cy="78"  r="26"/>
+          <circle cx="128" cy="110" r="30"/>
+          <circle cx="92"  cy="108" r="26"/>
+          <circle cx="70"  cy="88"  r="22"/>
+        </g>
+        <g fill="#fff" transform="scale(1)">
+          <circle cx="86"  cy="66"  r="28"/>
+          <circle cx="114" cy="60"  r="29"/>
+          <circle cx="142" cy="78"  r="26"/>
+          <circle cx="128" cy="110" r="30"/>
+          <circle cx="92"  cy="108" r="26"/>
+          <circle cx="70"  cy="88"  r="22"/>
+        </g>
+        <g fill="#dd4522" transform="translate(42 35) scale(0.6)" opacity="0">
+          <circle cx="86"  cy="66"  r="28"/>
+          <circle cx="114" cy="60"  r="29"/>
+          <circle cx="142" cy="78"  r="26"/>
+          <circle cx="128" cy="110" r="30"/>
+          <circle cx="92"  cy="108" r="26"/>
+          <circle cx="70"  cy="88"  r="22"/>
+        </g>
+      </g>
+
+      <path transform="rotate(8 0 0) translate(-130 -253) scale(3)" d="M96 96 Q115 75 140 96"
+            stroke="#dd4522" stroke-width="8" stroke-linecap="sqaure" fill="none" opacity="0"/>
+    </g>
+    <!-- POPCORN 2 -->
+    <g transform="rotate(0 0 0) translate(15 -5) scale(0.2)" opacity="0">
+      <g fill="#fff">
+        <circle cx="86"  cy="66"  r="28"/>
+        <circle cx="114" cy="60"  r="29"/>
+        <circle cx="142" cy="78"  r="26"/>
+        <circle cx="128" cy="110" r="30"/>
+        <circle cx="92"  cy="108" r="26"/>
+        <circle cx="70"  cy="88"  r="22"/>
+      </g>
+    </g>
+    <!-- POPCORN 3 -->
+    <g transform="rotate(0 0 0) translate(0 20) scale(0.25)" opacity="0">
+      <g fill="#fff">
+        <circle cx="86"  cy="66"  r="28"/>
+        <circle cx="114" cy="60"  r="29"/>
+        <circle cx="142" cy="78"  r="26"/>
+        <circle cx="128" cy="110" r="30"/>
+        <circle cx="92"  cy="108" r="26"/>
+        <circle cx="70"  cy="88"  r="22"/>
+      </g>
+    </g>
+    <!-- LEFT INFRONT -->
+    <g transform="translate(-35.4 -46) scale(1.398)">
+      <g fill="#fff">
+        <circle cx="86"  cy="66"  r="28"/>
+        <circle cx="114" cy="60"  r="29"/>
+        <circle cx="142" cy="78"  r="26"/>
+        <circle cx="128" cy="110" r="30"/>
+        <circle cx="92"  cy="108" r="26"/>
+        <circle cx="70"  cy="88"  r="22"/>
+      </g>
+    
+      <!-- Subtle creases (same color, lighter via opacity) -->
+      <g transform="translate(-5 -15)" fill="none" stroke="#dd4522" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+        <path transform="rotate(10 0 0) translate(10 -20)" d="M100 70 Q106 64 114 66" stroke-width="8" opacity="1.0"/>
+        <path transform="rotate(0 0 0) translate(-20 20)" d="M100 70 Q106 64 114 66" stroke-width="8" opacity="1.0"/>
+        <path transform="rotate(10 0 0) translate(40 -12)" d="M100 70 Q106 64 114 66" stroke-width="8" opacity="1.0"/>
+      </g>
+    </g>
+    
+    <!-- Everything tilted together -->
+    <g transform="rotate(-10 128 140)" fill="#999">
+      <!-- Popcorn (behind rim) -->
+  
+  
+      <!-- Wide bucket body -->
+      <path d="M48 72 L208 72 L184 224 L72 224 Z"
+            fill="#dd4522" opacity="1.0" />
+  
+      <!-- Side edges and bottom for definition -->
+      <path d="M48 72 L72 224 L184 224 M72 224 L184 224 L208 72"
+            stroke="#fff" stroke-width="20" stroke-linecap="round" fill="none" opacity="1.0"/>
+  
+      <!-- Inner top edge -->
+      <path d="M48 72 L208 72" stroke="#555" stroke-width="8" stroke-linecap="round" opacity="0.0"/>
+  
+      <!-- Front highlight curve (subtle) -->
+      <path transform="translate(-1.5 10)" d="M88 96 Q128 84 168 96"
+            stroke="#fff" stroke-width="20" stroke-linecap="sqaure" fill="none" opacity="1.0"/>
+    </g>
+  </g>
+</svg>
